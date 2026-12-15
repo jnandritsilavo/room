@@ -32,7 +32,9 @@ pip install -r requirements.txt
 ```
 
 ### 3. Démarrer l’application
+Définissez d'abord une clé secrète, sinon une clé aléatoire est créée à chaque démarrage et les sessions se ferment au redémarrage :
 ```sh
+export SECRET_KEY="une-longue-valeur-aleatoire"  # Sur Windows : set SECRET_KEY=...
 python app.py
 ```
 L’application sera accessible à l’adresse : [http://127.0.0.1:5000](http://127.0.0.1:5000)
