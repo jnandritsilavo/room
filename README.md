@@ -4,15 +4,13 @@
 Ce projet est une application web permettant aux étudiants et enseignants de réserver des salles dans une université. L'administrateur peut gérer les salles et superviser les réservations. L'application est construite avec **Flask** pour le backend et **HTML/CSS/Bootstrap** pour le frontend.
 
 ## Fonctionnalités
-- ✅ Inscription et connexion des utilisateurs avec **JWT**
-- ✅ Gestion des rôles : **Étudiant, Enseignant, Administrateur**
-- ✅ Réservation de salles par date et heure
-- ✅ Annulation des réservations
-- ✅ Affichage des salles disponibles
-- ✅ Interface simple et intuitive
+- ✅ Inscription et connexion des utilisateurs (sessions **Flask-Login**, mots de passe chiffrés avec **bcrypt**)
+- ✅ Rôles **Étudiant** et **Enseignant** à l'inscription (le rôle **Administrateur** n'est pas proposé publiquement)
+- ✅ Tableau de bord : liste des salles et des réservations de l'utilisateur
+- ✅ Interface simple avec Bootstrap
 
 ## Technologies Utilisées
-- **Backend** : Flask, Flask-JWT-Extended, Flask-SQLAlchemy, Flask-Bcrypt
+- **Backend** : Flask, Flask-Login, Flask-SQLAlchemy, Flask-Bcrypt
 - **Base de Données** : SQLite (peut être remplacée par MySQL)
 - **Frontend** : HTML, CSS, Bootstrap
 - **Versionnement** : Git, GitHub
@@ -39,19 +37,22 @@ python app.py
 ```
 L’application sera accessible à l’adresse : [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
-## API Endpoints
+## Routes
 ```plaintext
-Méthode  | Endpoint    | Description
----------|------------|--------------------------------
-POST     | /register  | Inscription d'un utilisateur
-POST     | /login     | Connexion et obtention d'un token JWT
-POST     | /reserve   | Réserver une salle (nécessite un token)
+Méthode    | Route       | Description
+-----------|-------------|--------------------------------------------
+GET        | /           | Page d'accueil
+GET, POST  | /register   | Inscription d'un utilisateur
+GET, POST  | /login      | Connexion (session)
+GET        | /dashboard  | Salles et réservations (connexion requise)
+GET        | /logout     | Déconnexion
 ```
 
 ## Améliorations Futures
 - 📩 Ajout des notifications par email
 - ⚛️ Interface utilisateur plus avancée avec Vue.js/React
-- 📅 Gestion complète des salles et des réservations
+- 📅 Réservation de salles par date et heure, et annulation
+- 🛠️ Espace administrateur pour gérer les salles
 
 ## Auteur
 👨‍💻 Développé par **Jean Narivelo**
