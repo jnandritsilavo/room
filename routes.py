@@ -5,6 +5,10 @@ from models import User, Room, Reservation
 
 main = Blueprint('main', __name__)
 
+# Roles a visitor may pick when signing up. Administrators are not created
+# through the public form.
+SELF_SERVICE_ROLES = ('student', 'teacher')
+
 @main.route('/')
 def home():
     return render_template('index.html')
@@ -15,7 +19,10 @@ def register():
         username = request.form['username']
         email = request.form['email']
         password = bcrypt.generate_password_hash(request.form['password']).decode('utf-8')
-        role = request.form['role']
+        role = request.form.get('role', 'student')
+        if role not in SELF_SERVICE_ROLES:
+            flash('Rôle non autorisé', 'danger')
+            return render_template('register.html'), 400
         new_user = User(username=username, email=email, password=password, role=role)
         db.session.add(new_user)
         db.session.commit()
