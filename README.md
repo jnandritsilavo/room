@@ -57,3 +57,7 @@ GET        | /logout     | Déconnexion
 ## Auteur
 👨‍💻 Développé par **Jean Narivelo**
 
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
